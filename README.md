@@ -1,0 +1,54 @@
+# AI Resume Analyser and Builder
+
+Upload a resume, paste a job description, and get an interview report and a tailored resume PDF.
+
+<!-- Add 2 screenshots here: the upload form and a generated report -->
+
+## Features
+
+- Match score from 0 to 100 for the resume against the job description
+- Skill gaps, each marked low, medium or high severity
+- Likely technical and behavioural questions, with guidance on answering them
+- Day-by-day preparation plan
+- Tailored resume, downloadable as a PDF
+- User accounts with saved reports
+
+## Tech stack
+
+- **Frontend:** React 19, Vite, Sass, React Router
+- **Backend:** Node.js, Express 5, MongoDB (Mongoose), JWT, Multer
+- **AI and PDF:** Google Gemini with Zod response schemas, Puppeteer
+
+## Run locally
+
+```bash
+git clone https://github.com/16ritikpandey/ai-resume-analyser-and-builder.git
+cd ai-resume-analyser-and-builder/backend
+npm install
+npm run dev
+```
+
+In a second terminal:
+
+```bash
+cd ai-resume-analyser-and-builder/frontend
+npm install
+npm run dev
+```
+
+The API runs on port 3000.
+
+Create `backend/.env`:
+
+```env
+MONGO_URI=
+JWT_SECRET=
+GOOGLE_GENAI_API_KEY=
+FRONTEND_URL=http://localhost:5173
+```
+
+Create `frontend/.env`:
+
+```env
+VITE_SERVER_URL=http://localhost:3000
+```
