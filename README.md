@@ -2,8 +2,6 @@
 
 Upload a resume, paste a job description, and get an interview report and a tailored resume PDF.
 
-<!-- Add 2 screenshots here: the upload form and a generated report -->
-
 ## Features
 
 - Match score from 0 to 100 for the resume against the job description
@@ -12,6 +10,22 @@ Upload a resume, paste a job description, and get an interview report and a tail
 - Day-by-day preparation plan
 - Tailored resume, downloadable as a PDF
 - User accounts with saved reports
+
+## Screenshots
+
+Taken from a local run with sample data.
+
+**Upload form**
+
+![Upload form](docs/screenshots/home.png)
+
+**Interview report with match score and skill gaps**
+
+![Interview report with match score and skill gaps](docs/screenshots/report.png)
+
+**Preparation road map**
+
+![Preparation road map](docs/screenshots/road-map.png)
 
 ## Tech stack
 
