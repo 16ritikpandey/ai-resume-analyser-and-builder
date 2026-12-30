@@ -2,6 +2,7 @@ import { getAllInterviewReports, generateInterviewReport, getInterviewReportById
 import { useContext, useCallback } from "react"
 import { InterviewContext } from "../interview.context"
 import { useParams } from "react-router"
+import type { GenerateReportInput } from "../interview.types"
 
 
 export const useInterview = () => {
@@ -15,55 +16,53 @@ export const useInterview = () => {
 
     const { loading, setLoading, report, setReport, reports, setReports } = context
 
-    const generateReport = useCallback(async ({ jobDescription, selfDescription, resumeFile }) => {
+    const generateReport = useCallback(async ({ jobDescription, selfDescription, resumeFile }: GenerateReportInput) => {
         setLoading(true)
-        let response = null
         try {
-            response = await generateInterviewReport({ jobDescription, selfDescription, resumeFile })
+            const response = await generateInterviewReport({ jobDescription, selfDescription, resumeFile })
             setReport(response.interviewReport)
+            return response.interviewReport
         } catch (error) {
             console.error(error)
+            return null
         } finally {
             setLoading(false)
         }
-
-        return response.interviewReport
     }, [ setLoading, setReport ])
 
-    const getReportById = useCallback(async (interviewId) => {
+    const getReportById = useCallback(async (interviewId: string) => {
         setLoading(true)
-        let response = null
         try {
-            response = await getInterviewReportById(interviewId)
+            const response = await getInterviewReportById(interviewId)
             setReport(response.interviewReport)
+            return response.interviewReport
         } catch (error) {
             console.error(error)
+            return null
         } finally {
             setLoading(false)
         }
-        return response.interviewReport
     }, [ setLoading, setReport ])
 
     const getReports = useCallback(async () => {
         setLoading(true)
-        let response = null
         try {
-            response = await getAllInterviewReports()
+            const response = await getAllInterviewReports()
             setReports(response.interviewReports)
+            return response.interviewReports
         } catch (error) {
             console.error(error)
+            return null
         } finally {
             setLoading(false)
         }
-
-        return response.interviewReports
     }, [ setLoading, setReports ])
 
     /**
      * @description Downloads an AI-tailored resume PDF for the given interview report from the backend,
      * and triggers the browser download.
      */
-    const getResumePdf = useCallback(async (targetInterviewId) => {
+    const getResumePdf = useCallback(async (targetInterviewId?: string) => {
         const id = targetInterviewId || interviewId
         if (!id) {
             console.error("No interviewId available to download resume for.")

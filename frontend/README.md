@@ -1,11 +1,11 @@
 # AI Resume Analyser frontend
 
-React 19 app built with Vite and Sass. Setup steps are in the [main README](../README.md).
+React 19 and TypeScript app built with Vite and Sass. Setup steps are in the [main README](../README.md).
 
 | Command | What it does |
 |---|---|
 | `npm run dev` | Dev server on http://localhost:5173 |
-| `npm run build` | Production build in `dist/` |
+| `npm run build` | Type check and production build in `dist/` |
 | `npm run lint` | ESLint |
 
 ## Structure

@@ -1,17 +1,26 @@
+import { isAxiosError } from "axios";
 import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../auth.context";
 import { login, register, logout, getMe } from "../services/auth.api";
+import type { LoginInput, RegisterInput } from "../auth.types";
+
+const getErrorMessage = (err: unknown, fallback: string): string =>
+    (isAxiosError<{ message?: string }>(err) && err.response?.data?.message) || fallback
 
 
 
 export const useAuth = () => {
 
     const context = useContext(AuthContext)
+    if (!context) {
+        throw new Error("useAuth must be used within an AuthProvider")
+    }
+
     const { user, setUser, loading, setLoading } = context
-    const [ error, setError ] = useState(null)
+    const [ error, setError ] = useState<string | null>(null)
 
 
-    const handleLogin = async ({ email, password }) => {
+    const handleLogin = async ({ email, password }: LoginInput) => {
         setLoading(true)
         setError(null)
         try {
@@ -19,7 +28,7 @@ export const useAuth = () => {
             setUser(data.user)
             return data.user
         } catch (err) {
-            setError(err.response?.data?.message || "Login failed. Please try again.")
+            setError(getErrorMessage(err, "Login failed. Please try again."))
             setUser(null)
             throw err
         } finally {
@@ -27,7 +36,7 @@ export const useAuth = () => {
         }
     }
 
-    const handleRegister = async ({ username, email, password }) => {
+    const handleRegister = async ({ username, email, password }: RegisterInput) => {
         setLoading(true)
         setError(null)
         try {
@@ -35,7 +44,7 @@ export const useAuth = () => {
             setUser(data.user)
             return data.user
         } catch (err) {
-            setError(err.response?.data?.message || "Registration failed. Please try again.")
+            setError(getErrorMessage(err, "Registration failed. Please try again."))
             setUser(null)
             throw err
         } finally {
@@ -49,7 +58,7 @@ export const useAuth = () => {
             await logout()
             setUser(null)
         } catch (err) {
-
+            console.error(err)
         } finally {
             setLoading(false)
         }
@@ -62,14 +71,14 @@ export const useAuth = () => {
 
                 const data = await getMe()
                 setUser(data.user)
-            } catch (err) { setUser(null) } finally {
+            } catch { setUser(null) } finally {
                 setLoading(false)
             }
         }
 
         getAndSetUser()
 
-    }, [])
+    }, [ setUser, setLoading ])
 
     return { user, loading, error, handleRegister, handleLogin, handleLogout }
 }

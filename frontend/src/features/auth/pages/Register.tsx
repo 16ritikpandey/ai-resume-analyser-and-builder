@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 import { useNavigate, Link } from 'react-router'
 import { useAuth } from '../hooks/useAuth'
 
@@ -9,12 +9,12 @@ const Register = () => {
     const [password, setPassword] = useState("")
     const { loading, error, handleRegister } = useAuth()
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault()
         try {
             await handleRegister({ username, email, password })
             navigate("/")
-        } catch (err) {
+        } catch {
             // error is already captured in useAuth's `error` state, shown below
         }
     }

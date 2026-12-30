@@ -29,7 +29,7 @@ Taken from a local run with sample data.
 
 ## Tech stack
 
-- **Frontend:** React 19, Vite, Sass, React Router
+- **Frontend:** React 19, TypeScript, Vite, Sass, React Router
 - **Backend:** Node.js, Express 5, MongoDB (Mongoose), JWT, Multer
 - **AI and PDF:** Google Gemini with Zod response schemas, Puppeteer
 
