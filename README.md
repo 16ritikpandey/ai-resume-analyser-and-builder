@@ -66,3 +66,12 @@ Create `frontend/.env`:
 ```env
 VITE_SERVER_URL=http://localhost:3000
 ```
+
+## Tests
+
+```bash
+cd backend && npm test
+cd frontend && npm run lint && npm run build
+```
+
+Backend tests run the real Express app against a temporary in-memory MongoDB, so they need no `.env`. GitHub Actions runs the tests, lint, type check and build on every push.
