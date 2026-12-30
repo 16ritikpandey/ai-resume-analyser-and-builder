@@ -10,6 +10,9 @@ const cookieOptions = {
     sameSite: isProduction ? "none" : "lax"
 }
 
+// Only plain strings may reach a query, so { "$ne": null } can't be used as an email
+const isFilledString = (value) => typeof value === "string" && value.length > 0
+
 /**
  * @name registerUserController
  * @desc Register a new user
@@ -18,7 +21,7 @@ const cookieOptions = {
 async function registerUserController(req, res) {
     const { username, email, password } = req.body
 
-    if (!username || !email || !password) {
+    if (![ username, email, password ].every(isFilledString)) {
         return res.status(400).json({
             message: "Please provide all required fields"
         })
@@ -67,6 +70,12 @@ async function registerUserController(req, res) {
  */
 async function loginUserController(req, res) {
     const { email, password } = req.body
+
+    if (![ email, password ].every(isFilledString)) {
+        return res.status(400).json({
+            message: "Invalid credentials"
+        })
+    }
 
     const user = await userModel.findOne({ email })
 
