@@ -16,6 +16,11 @@
     "zod-to-json-schema": "^3.25.2"
   },
   "scripts": {
-    "dev": "npx nodemon server.js"
+    "dev": "npx nodemon server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^12.1.0",
+    "supertest": "^7.3.2"
   }
 }
