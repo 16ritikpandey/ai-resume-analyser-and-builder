@@ -22,7 +22,7 @@ export const useInterview = () => {
             response = await generateInterviewReport({ jobDescription, selfDescription, resumeFile })
             setReport(response.interviewReport)
         } catch (error) {
-            console.log(error)
+            console.error(error)
         } finally {
             setLoading(false)
         }
@@ -37,7 +37,7 @@ export const useInterview = () => {
             response = await getInterviewReportById(interviewId)
             setReport(response.interviewReport)
         } catch (error) {
-            console.log(error)
+            console.error(error)
         } finally {
             setLoading(false)
         }
@@ -51,7 +51,7 @@ export const useInterview = () => {
             response = await getAllInterviewReports()
             setReports(response.interviewReports)
         } catch (error) {
-            console.log(error)
+            console.error(error)
         } finally {
             setLoading(false)
         }
@@ -66,7 +66,7 @@ export const useInterview = () => {
     const getResumePdf = useCallback(async (targetInterviewId) => {
         const id = targetInterviewId || interviewId
         if (!id) {
-            console.log("No interviewId available to download resume for.")
+            console.error("No interviewId available to download resume for.")
             return
         }
 
@@ -82,7 +82,7 @@ export const useInterview = () => {
             link.remove()
             window.URL.revokeObjectURL(url)
         } catch (error) {
-            console.log(error)
+            console.error(error)
         } finally {
             setLoading(false)
         }
