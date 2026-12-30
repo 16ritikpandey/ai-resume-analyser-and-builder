@@ -58,6 +58,14 @@ async function generatePdfFromHtml(htmlContent) {
         args: [ "--no-sandbox", "--disable-setuid-sandbox" ]
     })
     const page = await browser.newPage();
+
+    // The HTML comes from AI output based on user text, so it must not run scripts or call other servers
+    await page.setJavaScriptEnabled(false)
+    await page.setRequestInterception(true)
+    page.on("request", (request) => {
+        request.url().startsWith("data:") ? request.continue() : request.abort()
+    })
+
     await page.setContent(htmlContent, { waitUntil: "networkidle0" })
 
     const pdfBuffer = await page.pdf({
